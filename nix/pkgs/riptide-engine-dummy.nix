@@ -8,13 +8,13 @@
 
 buildPythonPackage rec {
   pname = "riptide-engine-dummy";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-engine-dummy.git";
     ref = "refs/tags/${version}";
-    rev = "fd3963ac3739491014e6de8edf035e8aeb2eb40d";
+    rev = "7f76dffb2d14b50978e4ade9b36ade93af73bb32";
   };
 
   nativeBuildInputs = [ setuptools ];

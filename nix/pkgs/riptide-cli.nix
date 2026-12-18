@@ -13,13 +13,13 @@
 
 buildPythonPackage rec {
   pname = "riptide-cli";
-  version = "0.10.1";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-cli.git";
     ref = "refs/tags/${version}";
-    rev = "1d4b9c15eebe95290184e7ecd7d1ab5442a2e5c4";
+    rev = "f64dfa8229a5d1e612734b4201e56f0037c69a6e";
   };
 
   nativeBuildInputs = [ setuptools ];

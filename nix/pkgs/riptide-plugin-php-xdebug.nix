@@ -11,13 +11,13 @@
 
 buildPythonPackage rec {
   pname = "riptide-plugin-php-xdebug";
-  version = "0.10.1";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-plugin-php-xdebug.git";
     ref = "refs/tags/${version}";
-    rev = "0ecb39491cf08029e29a03d3a6e4f77e2cafdee9";
+    rev = "fc9e93d6fa5746fe7fbc7414cc340d36a7711e11";
   };
 
   nativeBuildInputs = [ setuptools ];
