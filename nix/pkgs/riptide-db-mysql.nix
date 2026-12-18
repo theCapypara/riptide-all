@@ -9,13 +9,13 @@
 
 buildPythonPackage rec {
   pname = "riptide-db-mysql";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-db-mysql.git";
     ref = "refs/tags/${version}";
-    rev = "d815940a9627d027cbbc7445ff2d696c9d516a9e";
+    rev = "15aca671ca7a0d9710730daf391558a49f4a329a";
   };
 
   nativeBuildInputs = [ setuptools ];

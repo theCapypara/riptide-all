@@ -11,17 +11,13 @@ final: prev: {
       riptide-db-mysql = python-final.callPackage ./pkgs/riptide-db-mysql.nix { };
       riptide-plugin-php-xdebug = python-final.callPackage ./pkgs/riptide-plugin-php-xdebug.nix { };
       riptide-all = python-final.callPackage ./pkgs/riptide-all.nix { };
-
-      # Sets to a fork that doesn't use tldextract, since tldextract always tries to fetch files from the internet
-      # when starting, which is really annoying. We don't need the security features of tldextract here.
-      _riptide_certauth = python-prev.certauth.overridePythonAttrs (_: {
-        src = fetchGit {
-          url = "https://github.com/theCapypara/certauth.git";
-          rev = "e7eb7f3063f3df0198ef0a5b7cac13a28ef64f26";
-        };
-      });
     })
   ];
+
+  python315 = prev.python315.override {
+    packageOverrides = prev.lib.composeManyExtensions final.pythonPackagesOverlays;
+  };
+  python315Packages = final.python315.pkgs;
 
   python314 = prev.python314.override {
     packageOverrides = prev.lib.composeManyExtensions final.pythonPackagesOverlays;

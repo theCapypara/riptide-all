@@ -9,13 +9,13 @@
 
 buildPythonPackage rec {
   pname = "riptide-db-mongo";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-db-mongo.git";
     ref = "refs/tags/${version}";
-    rev = "7b196bdeb838f1e85d5da876a3ab9ebc3ed2855f";
+    rev = "ea306d8dec87de2ec2da02470c92c8aa58942ab8";
   };
 
   nativeBuildInputs = [ setuptools ];

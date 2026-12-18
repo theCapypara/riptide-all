@@ -7,18 +7,18 @@
   riptide-lib,
   click,
   tornado,
-  _riptide_certauth,
+  cryptography,
   python-prctl,
 }:
 buildPythonPackage rec {
   pname = "riptide-proxy";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-proxy.git";
     ref = "refs/tags/${version}";
-    rev = "b26e56dad19bb70e6abbda5a01f3ec3a6ef792de";
+    rev = "36df94ad024bc466da186b8c4ade2d756f9c40e5";
   };
 
   nativeBuildInputs = [ setuptools ];
@@ -27,8 +27,8 @@ buildPythonPackage rec {
     riptide-lib
     tornado
     click
-    _riptide_certauth
-  ] ++ lib.optionals (stdenv.isLinux) [ python-prctl ];
+    cryptography
+  ] ++ lib.optionals (stdenv.hostPlatform.isLinux) [ python-prctl ];
 
   doCheck = false;
   pythonImportsCheck = [ "riptide_proxy" ];

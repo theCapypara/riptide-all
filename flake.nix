@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     darwin = {
-      url = "github:lnl7/nix-darwin/master";
+      url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-utils.url = "github:numtide/flake-utils";
@@ -141,6 +141,7 @@
                         ];
                       }).system;
                   }
+                  #// (makePkgsChecks system "315") TODO not all dependencies build yet
                   // (makePkgsChecks system "314")
                   // (makePkgsChecks system "313")
                   // (makePkgsChecks system "312")
@@ -161,6 +162,7 @@
                       flake = self;
                     };
                   }
+                  #// (makePkgsChecks system "315") TODO not all dependencies build yet
                   // (makePkgsChecks system "314")
                   // (makePkgsChecks system "313")
                   // (makePkgsChecks system "312")

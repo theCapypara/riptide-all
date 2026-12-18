@@ -30,11 +30,10 @@ mkShell {
         pip
         setuptools
         setuptools-rust
-        certauth
         tox
         pytest
       ]
-      ++ lib.optionals (stdenv.isLinux) [ python.pkgs.python-prctl ]
+      ++ lib.optionals (stdenv.hostPlatform.isLinux) [ python.pkgs.python-prctl ]
     )
     ++
       # # RUST

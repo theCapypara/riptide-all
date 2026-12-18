@@ -13,19 +13,19 @@
 }:
 buildPythonPackage rec {
   pname = "configcrunch";
-  version = "2.1.1";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/configcrunch.git";
     ref = "refs/tags/${version}";
-    rev = "28519a5348e24f5935708558b51f1d7478790c3e";
+    rev = "c993b9a91a628d11f6d29e7335074fd65dfd7bc5";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
     name = "${pname}-${version}";
-    hash = "sha256-2xnpw40iS3sjTM8Gy+noqSYASk1TN9T63R2MM84r3QY=";
+    hash = "sha256-NvPOReh5Dgw5T/K5lresrvv3DdutI3VWhFb7enwJU5A=";
   };
 
   nativeBuildInputs = [
@@ -36,13 +36,13 @@ buildPythonPackage rec {
   ];
 
   # https://github.com/nix-community/home-manager/issues/3482
-  buildInputs = [ ] ++ lib.optionals stdenv.isDarwin [ iconv ];
+  buildInputs = [ ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ iconv ];
 
   propagatedBuildInputs = [ schema ];
 
   # TODO: I have no idea why sometimes under macOS just with Nix the test fail. They complain
   # about abtract classes, I don't get it.
-  nativeCheckInputs = [ pyyaml ] ++ lib.optionals stdenv.isLinux [ pytestCheckHook ];
+  nativeCheckInputs = [ pyyaml ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pytestCheckHook ];
 
   preCheck = ''
     # pytestCheckHook puts . at the front of Python's sys.path, due to:

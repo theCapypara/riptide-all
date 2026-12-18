@@ -9,13 +9,13 @@
 
 buildPythonPackage rec {
   pname = "riptide-engine-docker";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchGit {
     url = "https://github.com/theCapypara/riptide-engine-docker.git";
     ref = "refs/tags/${version}";
-    rev = "1a54f5b7da95ee7c129818bd294c71446fb97f66";
+    rev = "bdb43c854227c9ce4fd9faae3e5a57fc94c6634b";
   };
 
   nativeBuildInputs = [ setuptools ];
